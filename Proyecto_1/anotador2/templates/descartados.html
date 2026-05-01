@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Descartados — Anotador SVG</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap');
+:root{--bg:#060B14;--surface:#0F1A2A;--surface2:#162033;--border:#1E3A5F;
+  --text:#E2EAF4;--muted:#5B7A99;--accent:#00D4AA;--danger:#EF4444;
+  --mono:'JetBrains Mono',monospace;--sans:'Sora',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+header{padding:1.2rem 2rem;border-bottom:1px solid var(--border);
+  background:var(--surface);display:flex;align-items:center;gap:1rem}
+.back{background:none;border:1px solid var(--border);color:var(--muted);
+  padding:.28rem .75rem;border-radius:6px;font-family:var(--mono);font-size:.68rem;
+  cursor:pointer;text-decoration:none;transition:all .18s}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+h1{font-size:1rem;font-weight:600}
+h1 span{color:var(--danger)}
+.desc{font-size:.65rem;color:var(--muted);font-family:var(--mono)}
+.grid-wrap{padding:1.5rem 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}
+.card{background:var(--surface);border:1px solid var(--danger);border-radius:10px;
+  overflow:hidden;opacity:.7}
+.card-head{padding:.4rem .55rem;background:var(--surface2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.3rem}
+.chip{font-size:.55rem;font-family:var(--mono);font-weight:600;padding:.1rem .32rem;border-radius:3px}
+.e3{background:#00D4AA20;color:#00D4AA}.e4{background:#3B82F620;color:#3B82F6}
+.e5{background:#F59E0B20;color:#F59E0B}.e6{background:#EF444420;color:#EF4444}
+.card-name{font-size:.55rem;font-family:var(--mono);color:var(--muted);
+  flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-img{aspect-ratio:1;background:#0A1220;display:flex;align-items:center;
+  justify-content:center;padding:.35rem}
+.card-img img{width:100%;height:100%;object-fit:contain;opacity:.5}
+.card-foot{padding:.35rem .45rem}
+.btn-restaurar{width:100%;background:none;border:1px solid var(--accent);color:var(--accent);
+  padding:.3rem;border-radius:5px;font-family:var(--mono);font-size:.6rem;cursor:pointer}
+.btn-restaurar:hover{background:#00D4AA15}
+.empty{text-align:center;padding:4rem;color:var(--muted);font-family:var(--mono);font-size:.8rem}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--surface);
+  border:1px solid var(--accent);color:var(--accent);padding:.5rem 1rem;
+  border-radius:8px;font-family:var(--mono);font-size:.7rem;
+  transform:translateY(60px);opacity:0;transition:all .25s;z-index:200}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="/">← volver al dataset</a>
+  <div>
+    <h1>Archivos <span>descartados</span></h1>
+    <div class="desc">Se conservan aquí, pueden restaurarse en cualquier momento</div>
+  </div>
+</header>
+<div class="grid-wrap">
+  {% if archivos %}
+  <div class="grid">
+    {% for a in archivos %}
+    <div class="card" id="card-{{ a.espesor }}-{{ a.nombre }}">
+      <div class="card-head">
+        <span class="chip e{{ a.espesor }}">{{ a.espesor }}mm</span>
+        <span class="card-name">{{ a.nombre }}</span>
+      </div>
+      <div class="card-img">
+        <img src="/api/svg/{{ a.espesor }}/{{ a.nombre }}" alt="{{ a.nombre }}"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-foot">
+        <button class="btn-restaurar"
+                onclick="restaurar({{ a.espesor }},'{{ a.nombre }}')">
+          ↩ Restaurar al dataset
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">No hay archivos descartados.</div>
+  {% endif %}
+</div>
+<div class="toast" id="toast"></div>
+<script>
+async function restaurar(espesor, nombre) {
+  const r = await fetch('/api/restaurar',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({espesor,nombre})});
+  const d = await r.json();
+  if(d.ok) {
+    document.getElementById(`card-${espesor}-${nombre}`).remove();
+    toast('↩ Restaurado al dataset');
+  }
+}
+let tT;
+function toast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('show'),2000);
+}
+</script>
+</body>
+</html>

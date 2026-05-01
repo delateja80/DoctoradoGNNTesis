@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ nombre }} — Anotador</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap');
+:root{--bg:#060B14;--surface:#0F1A2A;--surface2:#162033;--border:#1E3A5F;
+  --text:#E2EAF4;--muted:#5B7A99;--accent:#00D4AA;--danger:#EF4444;
+  --mono:'JetBrains Mono',monospace;--sans:'Sora',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);
+  display:grid;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
+.topbar{padding:.65rem 1.4rem;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.back{background:none;border:1px solid var(--border);color:var(--muted);
+  padding:.28rem .75rem;border-radius:6px;font-family:var(--mono);font-size:.68rem;
+  cursor:pointer;text-decoration:none;transition:all .18s}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+.file-info{flex:1}
+.file-info h2{font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.file-info p{font-size:.62rem;color:var(--muted);font-family:var(--mono);margin-top:.12rem}
+.nav-btns{display:flex;gap:.35rem}
+.nav-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:.28rem .65rem;border-radius:6px;font-family:var(--mono);font-size:.68rem;
+  text-decoration:none;transition:all .18s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.chip{font-size:.6rem;font-family:var(--mono);font-weight:600;padding:.12rem .38rem;border-radius:3px}
+.e3{background:#00D4AA20;color:#00D4AA}.e4{background:#3B82F620;color:#3B82F6}
+.e5{background:#F59E0B20;color:#F59E0B}.e6{background:#EF444420;color:#EF4444}
+.main{display:grid;grid-template-columns:1fr 255px;overflow:hidden}
+.canvas-wrap{position:relative;background:#0A1220;overflow:hidden;cursor:crosshair}
+#svg-canvas{width:100%;height:100%;transition:transform .1s}
+.seg-tooltip{position:absolute;background:var(--surface);border:1px solid var(--border);
+  padding:.28rem .55rem;border-radius:6px;font-family:var(--mono);font-size:.62rem;
+  pointer-events:none;display:none;z-index:50;white-space:nowrap}
+.zoom-controls{position:absolute;bottom:.8rem;left:.8rem;display:flex;gap:.35rem;z-index:10}
+.zoom-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  width:26px;height:26px;border-radius:5px;cursor:pointer;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;transition:all .18s}
+.zoom-btn:hover{border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--surface);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden}
+.panel-scroll{overflow-y:auto;flex:1}
+.psec{padding:.9rem 1rem;border-bottom:1px solid var(--border)}
+.psec h3{font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--muted);font-family:var(--mono);margin-bottom:.7rem}
+.select-sm{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:.28rem .55rem;border-radius:6px;font-family:var(--mono);font-size:.62rem;
+  outline:none;width:100%}
+.select-sm:focus{border-color:var(--accent)}
+.clase-grid{display:flex;flex-direction:column;gap:.3rem}
+.clase-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:.38rem .65rem;border-radius:7px;font-family:var(--mono);font-size:.65rem;
+  cursor:pointer;transition:all .12s;text-align:left;display:flex;align-items:center;gap:.45rem}
+.clase-btn:hover{border-color:var(--accent);color:var(--text)}
+.cdot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.ckey{margin-left:auto;font-size:.52rem;opacity:.45;background:var(--border);
+  padding:.03rem .28rem;border-radius:3px}
+.seg-info{font-family:var(--mono);font-size:.6rem}
+.srow{display:flex;justify-content:space-between;padding:.18rem 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border:none}
+.skey{color:var(--muted)} .sval{color:var(--text)}
+.sval.manual{color:var(--accent)}
+.conteo{display:flex;flex-direction:column;gap:.28rem}
+.crow{display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.6rem}
+.cbar-bg{flex:1;background:var(--surface2);border-radius:2px;height:4px;overflow:hidden}
+.cbar{height:100%;border-radius:2px;transition:width .35s}
+.cnum{width:26px;text-align:right;color:var(--muted)}
+.panel-footer{padding:.7rem 1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.4rem}
+.btn-full{width:100%;border:1px solid var(--border);color:var(--muted);
+  padding:.45rem;border-radius:8px;font-family:var(--mono);font-size:.68rem;
+  cursor:pointer;transition:all .18s;background:var(--surface2)}
+.btn-full:hover{border-color:var(--accent);color:var(--accent);background:#00D4AA10}
+.btn-full.done{border-color:#00D4AA;color:#00D4AA;background:#00D4AA12}
+.btn-full.danger{border-color:var(--danger)!important;color:var(--danger)!important}
+.btn-full.danger:hover{background:#EF444412!important}
+/* Modal descartar */
+.modal-overlay{display:none;position:fixed;inset:0;background:#00000080;
+  backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem;width:min(90vw,380px)}
+.modal h3{font-size:.9rem;margin-bottom:.8rem;color:var(--danger)}
+.modal p{font-size:.72rem;color:var(--muted);margin-bottom:1rem;line-height:1.5}
+.modal textarea{width:100%;background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);padding:.5rem;border-radius:6px;font-family:var(--mono);font-size:.68rem;
+  resize:vertical;min-height:60px;outline:none;margin-bottom:.8rem}
+.modal textarea:focus{border-color:var(--accent)}
+.modal-btns{display:flex;gap:.5rem;justify-content:flex-end}
+.mbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:.35rem .9rem;border-radius:6px;font-family:var(--mono);font-size:.68rem;cursor:pointer}
+.mbtn:hover{border-color:var(--accent);color:var(--accent)}
+.mbtn.confirm{border-color:var(--danger);color:var(--danger)}
+.mbtn.confirm:hover{background:#EF444415}
+.toast{position:fixed;bottom:1.5rem;left:50%;
+  transform:translateX(-50%) translateY(60px);background:var(--surface);
+  border:1px solid var(--accent);color:var(--accent);padding:.45rem 1.1rem;
+  border-radius:8px;font-family:var(--mono);font-size:.7rem;
+  opacity:0;transition:all .22s;z-index:300;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{border-color:var(--danger);color:var(--danger)}
+.desc-banner{background:#EF444415;border:1px solid var(--danger);border-radius:6px;
+  padding:.5rem .8rem;font-family:var(--mono);font-size:.68rem;color:var(--danger);
+  margin:.6rem 1rem;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="/">← volver</a>
+  <div class="file-info">
+    <h2>
+      <span class="chip e{{ espesor }}">{{ espesor }}mm</span>
+      {{ nombre }}
+      {% if revisado %}<span style="color:#00D4AA;font-size:.65rem">✅ revisado</span>{% endif %}
+      {% if descartado %}<span style="color:var(--danger);font-size:.65rem">🗑 descartado</span>{% endif %}
+    </h2>
+    <p>t* = {{ t_estrella }}mm · {{ total_segs }} segmentos · clic en segmento + tecla 1-5 · ← → navegar</p>
+  </div>
+  <div class="nav-btns">
+    {% if anterior %}<a class="nav-btn" href="/detalle/{{ anterior.espesor }}/{{ anterior.nombre }}">← anterior</a>{% endif %}
+    {% if siguiente %}<a class="nav-btn" href="/detalle/{{ siguiente.espesor }}/{{ siguiente.nombre }}">siguiente →</a>{% endif %}
+  </div>
+</div>
+
+<div class="main">
+  <div class="canvas-wrap" id="canvas-wrap">
+    <svg id="svg-canvas" xmlns="http://www.w3.org/2000/svg"
+         viewBox="{{ svg_meta.viewBox }}" preserveAspectRatio="xMidYMid meet">
+      <rect width="100%" height="100%" fill="#0A1220"/>
+      {% for seg in segmentos %}
+      <line id="seg-{{ seg.id }}"
+        x1="{{ seg.x1 }}" y1="{{ seg.y1 }}" x2="{{ seg.x2 }}" y2="{{ seg.y2 }}"
+        stroke="{{ seg.color }}"
+        stroke-width="{{ '2.2' if seg.etiqueta != 'free_edge' else '1' }}"
+        stroke-linecap="round"
+        opacity="{{ '1' if seg.etiqueta != 'free_edge' else '0.38' }}"
+        data-id="{{ seg.id }}" data-etiqueta="{{ seg.etiqueta }}"
+        data-longitud="{{ seg.longitud }}" data-angulo="{{ seg.angulo }}"
+        data-manual="{{ seg.manual }}" data-confianza="{{ seg.confianza }}"
+        class="segmento" style="cursor:pointer"/>
+      {% endfor %}
+    </svg>
+    <div class="seg-tooltip" id="tooltip"></div>
+    <div class="zoom-controls">
+      <button class="zoom-btn" onclick="zoom(1.25)">+</button>
+      <button class="zoom-btn" onclick="zoom(0.8)">−</button>
+      <button class="zoom-btn" onclick="resetZoom()">⟳</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-scroll">
+      {% if descartado %}
+      <div class="desc-banner">⚠ Este archivo está descartado</div>
+      {% endif %}
+
+      <div class="psec">
+        <h3>Anotador</h3>
+        <select class="select-sm" id="sel-anotador">
+          <option value="investigador">Investigador principal</option>
+          <option value="revisor">Revisor externo</option>
+        </select>
+      </div>
+
+      <div class="psec">
+        <h3>Clase activa <span style="color:var(--muted);font-size:.5rem">(1-5)</span></h3>
+        <div class="clase-grid">
+          {% set cl = [('finger_tab','#00D4AA','1'),('finger_slot','#FF6B35','2'),
+                       ('t_slot_wall','#A855F7','3'),('t_slot_base','#F59E0B','4'),
+                       ('free_edge','#475569','5')] %}
+          {% for clase,color,key in cl %}
+          <button class="clase-btn {% if loop.first %}active-clase{% endif %}"
+                  data-clase="{{ clase }}" data-color="{{ color }}"
+                  onclick="selClase('{{ clase }}','{{ color }}')"
+                  {% if loop.first %}style="border-color:{{ color }};color:{{ color }};background:{{ color }}18"{% endif %}>
+            <div class="cdot" style="background:{{ color }}"></div>
+            {{ clase.replace('_',' ') }}
+            <span class="ckey">{{ key }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="psec">
+        <h3>Segmento seleccionado</h3>
+        <div class="seg-info">
+          <div class="srow"><span class="skey">ID</span><span class="sval" id="i-id">—</span></div>
+          <div class="srow"><span class="skey">longitud</span><span class="sval" id="i-lon">—</span></div>
+          <div class="srow"><span class="skey">ángulo</span><span class="sval" id="i-ang">—</span></div>
+          <div class="srow"><span class="skey">etiqueta</span><span class="sval" id="i-eta">—</span></div>
+          <div class="srow"><span class="skey">confianza</span><span class="sval" id="i-con">—</span></div>
+          <div class="srow"><span class="skey">origen</span><span class="sval" id="i-ori">—</span></div>
+        </div>
+      </div>
+
+      <div class="psec">
+        <h3>Distribución</h3>
+        <div class="conteo">
+          {% set cd = [('finger_tab','#00D4AA'),('finger_slot','#FF6B35'),
+                       ('t_slot_wall','#A855F7'),('t_slot_base','#F59E0B'),('free_edge','#475569')] %}
+          {% for clase,color in cd %}
+          {% set cnt = conteo.get(clase,0) %}
+          <div class="crow">
+            <div class="cdot" style="background:{{ color }}"></div>
+            <div class="cbar-bg">
+              <div class="cbar" id="cbar-{{ clase.replace('_','-') }}"
+                   style="width:{{ (cnt/total_segs*100)|round(1) if total_segs else 0 }}%;background:{{ color }}"></div>
+            </div>
+            <span class="cnum" id="cnum-{{ clase.replace('_','-') }}">{{ cnt }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button class="btn-full {% if revisado %}done{% endif %}" id="btn-rev" onclick="marcarRevisado()">
+        {% if revisado %}✅ Marcado como revisado{% else %}☑ Marcar como revisado{% endif %}
+      </button>
+      <button class="btn-full danger {% if descartado %}done{% endif %}"
+              id="btn-desc" onclick="{% if descartado %}restaurar(){% else %}abrirModalDescartar(){% endif %}">
+        {% if descartado %}↩ Restaurar al dataset{% else %}🗑 Descartar este archivo{% endif %}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal descartar -->
+<div class="modal-overlay" id="modal-desc">
+  <div class="modal">
+    <h3>🗑 Descartar archivo</h3>
+    <p>El archivo <strong>{{ nombre }}</strong> se moverá a la carpeta de descartados. Puedes restaurarlo después.</p>
+    <textarea id="motivo-desc" placeholder="Motivo del descarte (ej: sin uniones claras, archivo corrupto...)"></textarea>
+    <div class="modal-btns">
+      <button class="mbtn" onclick="cerrarModal()">Cancelar</button>
+      <button class="mbtn confirm" onclick="confirmarDescartar()">Confirmar descarte</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ESPESOR = {{ espesor }};
+const NOMBRE  = "{{ nombre }}";
+const TOTAL   = {{ total_segs }};
+const COLORES = {{ colores|tojson }};
+let conteoLocal = {{ conteo|tojson }};
+let claseActiva = "finger_tab";
+let colorActivo = "#00D4AA";
+//let escala = 1, tx = 0, ty = 0;
+
+function selClase(clase, color) {
+  claseActiva = clase; colorActivo = color;
+  document.querySelectorAll('.clase-btn').forEach(b => {
+    const c = b.dataset.color;
+    if(b.dataset.clase === clase) {
+      b.classList.add('active-clase');
+      b.style.cssText = `border-color:${c};color:${c};background:${c}18`;
+    } else {
+      b.classList.remove('active-clase');
+      b.style.cssText = '';
+    }
+  });
+}
+
+document.addEventListener('keydown', e => {
+  const m = {'1':['finger_tab','#00D4AA'],'2':['finger_slot','#FF6B35'],
+             '3':['t_slot_wall','#A855F7'],'4':['t_slot_base','#F59E0B'],'5':['free_edge','#475569']};
+  if(m[e.key]) { selClase(...m[e.key]); toast(`${m[e.key][0].replace(/_/g,' ')}`); }
+  if(e.key==='ArrowRight') { const n=document.querySelector('.nav-btn:last-of-type'); if(n) n.click(); }
+  if(e.key==='ArrowLeft')  { const p=document.querySelector('.nav-btn:first-of-type'); if(p) p.click(); }
+  if(e.key==='Escape') cerrarModal();
+});
+
+document.querySelectorAll('.segmento').forEach(l => {
+  l.addEventListener('mouseenter', () => {
+    l.setAttribute('data-orig-w', l.getAttribute('stroke-width'));
+    l.setAttribute('stroke-width','4'); l.setAttribute('opacity','1');
+    const tt = document.getElementById('tooltip');
+    tt.textContent = `${l.dataset.etiqueta.replace(/_/g,' ')} · ${l.dataset.longitud}mm`;
+    tt.style.display = 'block';
+  });
+  l.addEventListener('mousemove', e => {
+    const wr = document.getElementById('canvas-wrap').getBoundingClientRect();
+    const tt = document.getElementById('tooltip');
+    tt.style.left = (e.clientX-wr.left+12)+'px';
+    tt.style.top  = (e.clientY-wr.top-28)+'px';
+  });
+  l.addEventListener('mouseleave', () => {
+    l.setAttribute('stroke-width', l.getAttribute('data-orig-w')||'1');
+    l.setAttribute('opacity', l.dataset.etiqueta==='free_edge' ? '0.38' : '1');
+    document.getElementById('tooltip').style.display='none';
+  });
+  l.addEventListener('click', async e => {
+    e.stopPropagation();
+    const segId = parseInt(l.dataset.id);
+    const etaAntes = l.dataset.etiqueta;
+    const anotador = document.getElementById('sel-anotador').value;
+    document.getElementById('i-id').textContent  = segId;
+    document.getElementById('i-lon').textContent = l.dataset.longitud+'mm';
+    document.getElementById('i-ang').textContent = l.dataset.angulo+'°';
+    const ieta = document.getElementById('i-eta');
+    ieta.textContent = claseActiva.replace(/_/g,' ');
+    ieta.style.color = colorActivo;
+    document.getElementById('i-con').textContent = '100% (manual)';
+    document.getElementById('i-ori').textContent = anotador;
+    document.getElementById('i-ori').className = 'sval manual';
+    try {
+      const r = await fetch('/api/etiquetar',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({espesor:ESPESOR,nombre:NOMBRE,seg_id:segId,
+                             etiqueta:claseActiva,anotador})});
+      const d = await r.json();
+      if(d.ok) {
+        l.setAttribute('stroke', colorActivo);
+        l.setAttribute('stroke-width', claseActiva==='free_edge' ? '1' : '2.2');
+        l.setAttribute('opacity', claseActiva==='free_edge' ? '0.38' : '1');
+        l.dataset.etiqueta = claseActiva; l.dataset.manual='true';
+        if(etaAntes !== claseActiva) {
+          conteoLocal[etaAntes] = Math.max(0,(conteoLocal[etaAntes]||1)-1);
+          conteoLocal[claseActiva] = (conteoLocal[claseActiva]||0)+1;
+          actualizarConteo();
+        }
+        toast(`✓ ${claseActiva.replace(/_/g,' ')}`);
+      }
+    } catch(err) { toast('Error al guardar','err'); }
+  });
+});
+
+function actualizarConteo() {
+  for(const [clase,cnt] of Object.entries(conteoLocal)) {
+    const k = clase.replace(/_/g,'-');
+    const n = document.getElementById('cnum-'+k);
+    const b = document.getElementById('cbar-'+k);
+    if(n) n.textContent = cnt;
+    if(b) b.style.width = (TOTAL ? (cnt/TOTAL*100).toFixed(1) : 0)+'%';
+  }
+}
+
+// ── ZOOM CENTRADO EN CURSOR ──────────────────────────────────────────────────
+let escala = 1, tx = 0, ty = 0;
+
+function applyT() {
+  document.getElementById('svg-canvas').style.transform =
+    `translate(${tx}px,${ty}px) scale(${escala})`;
+  document.getElementById('svg-canvas').style.transformOrigin = '0 0';
+}
+
+function zoom(factor) {
+  escala *= factor; applyT();
+}
+
+function resetZoom() {
+  escala = 1; tx = 0; ty = 0; applyT();
+}
+
+document.getElementById('canvas-wrap').addEventListener('wheel', e => {
+  e.preventDefault();
+
+  const wrap = document.getElementById('canvas-wrap').getBoundingClientRect();
+  const canvas = document.getElementById('svg-canvas');
+
+  // Posición del cursor relativa al canvas transformado
+  const mouseX = e.clientX - wrap.left;
+  const mouseY = e.clientY - wrap.top;
+
+  // Posición del cursor en el espacio del contenido antes del zoom
+  const contentX = (mouseX - tx) / escala;
+  const contentY = (mouseY - ty) / escala;
+
+  // Aplicar nuevo factor de escala
+  const factor = e.deltaY < 0 ? 1.12 : 0.89;
+  escala *= factor;
+
+  // Recalcular traslación para que el punto bajo el cursor no se mueva
+  tx = mouseX - contentX * escala;
+  ty = mouseY - contentY * escala;
+
+  applyT();
+}, { passive: false });
+
+async function marcarRevisado() {
+  const anotador = document.getElementById('sel-anotador').value;
+  const r = await fetch('/api/marcar_revisado',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({espesor:ESPESOR,nombre:NOMBRE,anotador})});
+  const d = await r.json();
+  if(d.ok) {
+    const b = document.getElementById('btn-rev');
+    b.textContent='✅ Marcado como revisado'; b.classList.add('done');
+    toast('✅ Revisado');
+  }
+}
+
+function abrirModalDescartar() {
+  document.getElementById('modal-desc').classList.add('open');
+}
+function cerrarModal() {
+  document.getElementById('modal-desc').classList.remove('open');
+}
+async function confirmarDescartar() {
+  const motivo = document.getElementById('motivo-desc').value || 'sin especificar';
+  const anotador = document.getElementById('sel-anotador').value;
+  const r = await fetch('/api/descartar',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({espesor:ESPESOR,nombre:NOMBRE,motivo,anotador})});
+  const d = await r.json();
+  if(d.ok) {
+    cerrarModal();
+    toast('🗑 Descartado — redirigiendo...');
+    setTimeout(() => { window.location.href='/'; }, 1500);
+  }
+}
+async function restaurar() {
+  const r = await fetch('/api/restaurar',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({espesor:ESPESOR,nombre:NOMBRE})});
+  const d = await r.json();
+  if(d.ok) { toast('↩ Restaurado'); setTimeout(() => location.reload(), 1200); }
+}
+
+let tT;
+function toast(msg,tipo='') {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show'+(tipo?' '+tipo:'');
+  clearTimeout(tT); tT=setTimeout(()=>t.className='toast',1800);
+}
+</script>
+</body>
+</html>

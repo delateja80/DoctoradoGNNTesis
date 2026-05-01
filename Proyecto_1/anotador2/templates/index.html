@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anotador SVG — Dataset GNN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap');
+:root{--bg:#060B14;--surface:#0F1A2A;--surface2:#162033;--border:#1E3A5F;
+  --text:#E2EAF4;--muted:#5B7A99;--accent:#00D4AA;--warn:#F59E0B;--danger:#EF4444;
+  --mono:'JetBrains Mono',monospace;--sans:'Sora',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+header{padding:1.4rem 2rem;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#0A1628 0%,var(--bg) 100%);
+  display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.desc{font-size:.7rem;color:var(--muted);font-family:var(--mono);margin-top:.2rem}
+.pills{display:flex;gap:.8rem;margin-left:auto;flex-wrap:wrap}
+.pill{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:.4rem .9rem;text-align:center;min-width:72px}
+.pill .n{display:block;font-size:1.15rem;font-weight:700;color:var(--accent);font-family:var(--mono)}
+.pill .l{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pill.warn .n{color:var(--warn)} .pill.danger .n{color:var(--danger)}
+.prog-bar-wrap{height:3px;background:var(--surface2)}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),#00A884);transition:width .5s}
+.controls{padding:.7rem 2rem;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.filtros{display:flex;gap:.35rem;flex-wrap:wrap}
+.btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:.28rem .75rem;border-radius:20px;font-size:.68rem;font-family:var(--mono);
+  cursor:pointer;transition:all .18s;text-decoration:none;display:inline-block}
+.btn:hover,.btn.active{border-color:var(--accent);color:var(--accent);background:#00D4AA12}
+.btn.warn{border-color:var(--warn)!important;color:var(--warn)!important}
+.btn.danger-btn{border-color:var(--danger)!important;color:var(--danger)!important}
+.search{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:.28rem .85rem;border-radius:20px;font-size:.68rem;font-family:var(--mono);
+  width:170px;outline:none;transition:border-color .2s;margin-left:auto}
+.search:focus{border-color:var(--accent)}
+/* Upload zone */
+.upload-zone{margin:0 2rem .8rem;background:var(--surface);border:1px dashed var(--border);
+  border-radius:10px;padding:.9rem 1.2rem;display:flex;align-items:center;gap:1rem;
+  transition:border-color .2s}
+.upload-zone:hover{border-color:var(--accent)}
+.upload-zone h4{font-size:.72rem;font-family:var(--mono);color:var(--text);margin-bottom:.2rem}
+.upload-zone p{font-size:.62rem;color:var(--muted)}
+.upload-controls{display:flex;gap:.5rem;align-items:center;margin-left:auto;flex-wrap:wrap}
+.select-sm{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:.28rem .6rem;border-radius:6px;font-family:var(--mono);font-size:.65rem;outline:none}
+.btn-upload{background:#00D4AA20;border:1px solid var(--accent);color:var(--accent);
+  padding:.3rem .9rem;border-radius:6px;font-family:var(--mono);font-size:.68rem;cursor:pointer}
+.btn-upload:hover{background:#00D4AA35}
+/* Leyenda */
+.leyenda{display:flex;gap:.7rem;flex-wrap:wrap;padding:.5rem 2rem;
+  background:var(--surface);border-bottom:1px solid var(--border)}
+.ley{display:flex;align-items:center;gap:.3rem;font-size:.62rem;font-family:var(--mono);color:var(--muted)}
+.ley-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+/* Grid */
+.grid-wrap{padding:1.2rem 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.75rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;
+  text-decoration:none;color:inherit;display:block;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 6px 20px #00D4AA12}
+.card.revisado{border-color:#00D4AA55}
+.card.descartado{opacity:.4;border-color:var(--danger);pointer-events:none}
+.card-head{padding:.42rem .55rem;background:var(--surface2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.3rem}
+.chip{font-size:.55rem;font-family:var(--mono);font-weight:600;padding:.1rem .32rem;border-radius:3px;flex-shrink:0}
+.e3{background:#00D4AA20;color:#00D4AA}.e4{background:#3B82F620;color:#3B82F6}
+.e5{background:#F59E0B20;color:#F59E0B}.e6{background:#EF444420;color:#EF4444}
+.card-name{font-size:.56rem;font-family:var(--mono);color:var(--muted);
+  flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-img{aspect-ratio:1;background:#0A1220;display:flex;align-items:center;
+  justify-content:center;padding:.35rem;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:contain;opacity:.82}
+.card-foot{padding:.3rem .45rem;display:flex;flex-wrap:wrap;gap:.18rem;min-height:24px}
+.badge{font-size:.5rem;font-family:var(--mono);padding:.06rem .3rem;
+  border-radius:3px;border:1px solid;white-space:nowrap}
+.empty{text-align:center;padding:3.5rem;color:var(--muted);font-family:var(--mono);font-size:.78rem}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--surface);
+  border:1px solid var(--accent);color:var(--accent);padding:.5rem 1.1rem;
+  border-radius:8px;font-family:var(--mono);font-size:.72rem;
+  transform:translateY(80px);opacity:0;transition:all .25s;z-index:300}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.err{border-color:var(--danger);color:var(--danger)}
+input[type="file"]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">Anotador <span>SVG</span></div>
+    <div class="desc">Framework GNN · Tesis Doctoral · Corte Láser</div>
+  </div>
+  <div class="pills">
+    <div class="pill"><span class="n" id="n-total">{{ total }}</span><span class="l">archivos</span></div>
+    <div class="pill"><span class="n" id="n-etiq">{{ con_etiquetas }}</span><span class="l">etiquetados</span></div>
+    <div class="pill"><span class="n" id="n-rev">{{ revisados }}</span><span class="l">revisados</span></div>
+    <div class="pill danger"><span class="n" id="n-desc">{{ descartados }}</span><span class="l">descartados</span></div>
+  </div>
+</header>
+<div class="prog-bar-wrap">
+  <div class="prog-bar" id="prog-bar"
+       style="width:{{ (revisados/total*100)|round(1) if total else 0 }}%"></div>
+</div>
+
+<!-- Zona de carga -->
+<div class="upload-zone" id="upload-zone">
+  <div>
+    <h4>➕ Agregar SVGs al dataset</h4>
+    <p>Arrastra archivos aquí o usa el botón</p>
+  </div>
+  <div class="upload-controls">
+    <select class="select-sm" id="upload-espesor">
+      <option value="3">3mm</option>
+      <option value="4">4mm</option>
+      <option value="5">5mm</option>
+      <option value="6">6mm</option>
+    </select>
+    <select class="select-sm" id="upload-anotador">
+      <option value="investigador">Investigador</option>
+      <option value="revisor">Revisor</option>
+    </select>
+    <label class="btn-upload" for="file-input">📂 Seleccionar SVG(s)</label>
+    <input type="file" id="file-input" accept=".svg" multiple>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="filtros">
+    <button class="btn active" onclick="filtrar('todos',this)">Todos</button>
+    <button class="btn" onclick="filtrar('3',this)">3mm</button>
+    <button class="btn" onclick="filtrar('4',this)">4mm</button>
+    <button class="btn" onclick="filtrar('5',this)">5mm</button>
+    <button class="btn" onclick="filtrar('6',this)">6mm</button>
+    <button class="btn warn" onclick="filtrar('pendiente',this)">Sin revisar</button>
+    <a class="btn danger-btn" href="/descartados">🗑 Descartados</a>
+  </div>
+  <input class="search" type="text" placeholder="buscar..." oninput="buscar(this.value)">
+</div>
+
+<div class="leyenda">
+  {% for clase, color in colores.items() %}
+  <div class="ley"><div class="ley-dot" style="background:{{ color }}"></div>{{ clase.replace('_',' ') }}</div>
+  {% endfor %}
+  <div class="ley" style="margin-left:auto">
+    <div class="ley-dot" style="background:#00D4AA55;border:1px solid #00D4AA"></div>revisado ✓
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid" id="grid">
+    {% for a in archivos %}
+    <a class="card {% if a.revisado %}revisado{% endif %} {% if a.descartado %}descartado{% endif %}"
+       href="/detalle/{{ a.espesor }}/{{ a.nombre }}"
+       data-espesor="{{ a.espesor }}" data-nombre="{{ a.nombre }}"
+       data-revisado="{{ 'si' if a.revisado else 'no' }}"
+       data-etiquetado="{{ 'si' if a.tiene_etiquetas else 'no' }}"
+       data-descartado="{{ 'si' if a.descartado else 'no' }}">
+      <div class="card-head">
+        <span class="chip e{{ a.espesor }}">{{ a.espesor }}mm</span>
+        <span class="card-name">{{ a.nombre }}</span>
+        <span style="font-size:.55rem">
+          {% if a.revisado %}✅{% elif a.tiene_etiquetas %}🔵{% else %}⚪{% endif %}
+        </span>
+      </div>
+      <div class="card-img">
+        <img src="/api/svg/{{ a.espesor }}/{{ a.nombre }}" alt="{{ a.nombre }}"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-foot">
+        {% if a.tiene_etiquetas %}
+          <span class="badge" style="background:#00D4AA15;color:#00D4AA;border-color:#00D4AA40">etiquetado</span>
+        {% else %}
+          <span class="badge" style="background:#47556915;color:#475569;border-color:#47556940">sin etiquetar</span>
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="empty" id="empty" style="display:none">Sin resultados.</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let filtroActivo = 'todos';
+function filtrar(val, btn) {
+  filtroActivo = val;
+  document.querySelectorAll('.filtros .btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  aplicar();
+}
+function buscar(q) { aplicar(q); }
+function aplicar(q) {
+  const query = (q!==undefined ? q : document.querySelector('.search').value).toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  let vis = 0;
+  cards.forEach(c => {
+    const ok1 = filtroActivo==='todos' || c.dataset.espesor===filtroActivo ||
+                (filtroActivo==='pendiente' && c.dataset.revisado!=='si');
+    const ok2 = !query || c.dataset.nombre.toLowerCase().includes(query);
+    const show = ok1 && ok2;
+    c.style.display = show ? '' : 'none';
+    if(show) vis++;
+  });
+  document.getElementById('empty').style.display = vis===0 ? 'block' : 'none';
+}
+
+// ── UPLOAD ──────────────────────────────────────────────────────────────────
+const fileInput = document.getElementById('file-input');
+fileInput.addEventListener('change', () => subirArchivos(fileInput.files));
+
+// Drag & drop
+const zone = document.getElementById('upload-zone');
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor='var(--accent)'; });
+zone.addEventListener('dragleave', () => { zone.style.borderColor=''; });
+zone.addEventListener('drop', e => {
+  e.preventDefault(); zone.style.borderColor='';
+  const files = [...e.dataTransfer.files].filter(f => f.name.endsWith('.svg'));
+  if(files.length) subirArchivos(files);
+  else toast('Solo se aceptan archivos .svg','err');
+});
+
+async function subirArchivos(files) {
+  const espesor  = document.getElementById('upload-espesor').value;
+  const anotador = document.getElementById('upload-anotador').value;
+  let ok = 0;
+  for (const file of files) {
+    const fd = new FormData();
+    fd.append('archivo', file);
+    fd.append('espesor', espesor);
+    fd.append('anotador', anotador);
+    try {
+      const r = await fetch('/api/subir_svg', {method:'POST', body:fd});
+      const d = await r.json();
+      if(d.ok) { ok++; }
+      else toast(d.error || 'Error al subir','err');
+    } catch(e) { toast('Error de red','err'); }
+  }
+  if(ok > 0) {
+    toast(`✓ ${ok} archivo${ok>1?'s':''} subido${ok>1?'s':''} — recargando...`);
+    setTimeout(() => location.reload(), 1500);
+  }
+}
+
+// Progreso
+setInterval(async () => {
+  const r = await fetch('/api/progreso');
+  const d = await r.json();
+  document.getElementById('n-rev').textContent = d.revisados;
+  const pct = d.total ? (d.revisados/d.total*100).toFixed(1) : 0;
+  document.getElementById('prog-bar').style.width = pct+'%';
+}, 5000);
+
+let toastTimer;
+function toast(msg, tipo='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show' + (tipo ? ' '+tipo : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = 'toast', 2500);
+}
+</script>
+</body>
+</html>

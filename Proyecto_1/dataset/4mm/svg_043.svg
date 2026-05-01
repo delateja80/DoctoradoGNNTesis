@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="234.60mm" viewBox="0.0 0.0 202.40 234.60" width="202.40mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+OpenBox - Box with top and front open
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Creation date: 2026-04-13 10:50:49
+Command line (remove spaces between dashes): boxes OpenBox - -y=80 - -thickness=4 '- -output=./dataset\4mm\svg_043.svg' - -FingerJoint_finger=12.0
+-->
+<title>OpenBox</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Box - OpenBox</dc:title>
+<dc:date>2026-04-13 10:50:49</dc:date>
+<dc:source>boxes OpenBox --x=100 --y=80 --h=100 --thickness=4 --format=svg '--output=./dataset\4mm\svg_043.svg' --FingerJoint_finger=12.0</dc:source>
+<dc:description>Box with top and front open
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes OpenBox --x=100 --y=80 --h=100 --thickness=4 --format=svg '--output=./dataset\4mm\svg_043.svg' --FingerJoint_finger=12.0
+Command line short: boxes OpenBox --y=80 --thickness=4 '--output=./dataset\4mm\svg_043.svg' --FingerJoint_finger=12.0
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 224.600 H 110.100 V 214.600 H 10.100 V 224.600 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="6px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 60.100 216.600 )">100.0mm, burn:0.10mm</text>
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 14.100 212.400 H 36.100 C 36.155 212.400 36.200 212.355 36.200 212.300 V 208.400 C 36.200 208.300 36.100 208.400 36.200 208.400 H 84.000 C 84.100 208.400 84.000 208.300 84.000 208.400 V 212.300 C 84.000 212.355 84.045 212.400 84.100 212.400 H 106.100 H 110.100 C 110.155 212.400 110.200 212.355 110.200 212.300 V 208.300 V 184.300 C 110.200 184.245 110.155 184.200 110.100 184.200 H 106.200 C 106.100 184.200 106.200 184.300 106.200 184.200 V 136.400 C 106.200 136.300 106.100 136.400 106.200 136.400 H 110.100 C 110.155 136.400 110.200 136.355 110.200 136.300 V 112.300 C 110.200 112.245 110.155 112.200 110.100 112.200 H 106.100 H 14.100 H 10.100 C 10.045 112.200 10.000 112.245 10.000 112.300 V 136.300 C 10.000 136.355 10.045 136.400 10.100 136.400 H 14.000 C 14.100 136.400 14.000 136.300 14.000 136.400 V 184.200 C 14.000 184.300 14.100 184.200 14.000 184.200 H 10.100 C 10.045 184.200 10.000 184.245 10.000 184.300 V 208.300 V 212.300 C 10.000 212.355 10.045 212.400 10.100 212.400 H 14.100 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 116.300 212.400 H 130.300 C 130.355 212.400 130.400 212.355 130.400 212.300 V 208.400 C 130.400 208.300 130.300 208.400 130.400 208.400 H 178.200 C 178.300 208.400 178.200 208.300 178.200 208.400 V 212.300 C 178.200 212.355 178.245 212.400 178.300 212.400 H 192.300 C 192.355 212.400 192.400 212.355 192.400 212.300 V 208.300 V 112.300 C 192.400 112.245 192.355 112.200 192.300 112.200 H 116.300 C 116.245 112.200 116.200 112.245 116.200 112.300 V 136.200 C 116.200 136.300 116.300 136.200 116.200 136.200 H 112.300 C 112.245 136.200 112.200 136.245 112.200 136.300 V 184.300 C 112.200 184.355 112.245 184.400 112.300 184.400 H 116.200 C 116.300 184.400 116.200 184.300 116.200 184.400 V 208.300 V 212.300 C 116.200 212.355 116.245 212.400 116.300 212.400 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 116.300 110.200 H 130.300 C 130.355 110.200 130.400 110.155 130.400 110.100 V 106.200 C 130.400 106.100 130.300 106.200 130.400 106.200 H 178.200 C 178.300 106.200 178.200 106.100 178.200 106.200 V 110.100 C 178.200 110.155 178.245 110.200 178.300 110.200 H 192.300 C 192.355 110.200 192.400 110.155 192.400 110.100 V 106.100 V 10.100 C 192.400 10.045 192.355 10.000 192.300 10.000 H 116.300 C 116.245 10.000 116.200 10.045 116.200 10.100 V 34.000 C 116.200 34.100 116.300 34.000 116.200 34.000 H 112.300 C 112.245 34.000 112.200 34.045 112.200 34.100 V 82.100 C 112.200 82.155 112.245 82.200 112.300 82.200 H 116.200 C 116.300 82.200 116.200 82.100 116.200 82.200 V 106.100 V 110.100 C 116.200 110.155 116.245 110.200 116.300 110.200 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 14.100 110.200 H 106.100 C 106.155 110.200 106.200 110.155 106.200 110.100 V 96.200 C 106.200 96.100 106.100 96.200 106.200 96.200 H 110.100 C 110.155 96.200 110.200 96.155 110.200 96.100 V 48.100 C 110.200 48.045 110.155 48.000 110.100 48.000 H 106.200 C 106.100 48.000 106.200 48.100 106.200 48.000 V 34.100 C 106.200 34.045 106.155 34.000 106.100 34.000 H 84.200 C 84.100 34.000 84.200 34.100 84.200 34.000 V 30.100 C 84.200 30.045 84.155 30.000 84.100 30.000 H 36.100 C 36.045 30.000 36.000 30.045 36.000 30.100 V 34.000 C 36.000 34.100 36.100 34.000 36.000 34.000 H 14.100 C 14.045 34.000 14.000 34.045 14.000 34.100 V 48.000 C 14.000 48.100 14.100 48.000 14.000 48.000 H 10.100 C 10.045 48.000 10.000 48.045 10.000 48.100 V 96.100 C 10.000 96.155 10.045 96.200 10.100 96.200 H 14.000 C 14.100 96.200 14.000 96.100 14.000 96.200 V 110.100 C 14.000 110.155 14.045 110.200 14.100 110.200 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+</svg>

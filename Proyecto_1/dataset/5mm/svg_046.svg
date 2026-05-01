@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="338.30mm" viewBox="0.0 0.0 322.90 338.30" width="322.90mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+UniversalBox - Box with various options for different styles and lids
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Creation date: 2026-04-13 10:52:48
+Command line (remove spaces between dashes): boxes UniversalBox - -x=120 - -y=180 - -h=60 - -thickness=5 '- -output=./dataset\5mm\svg_046.svg' - -FingerJoint_finger=15.0
+-->
+<title>UniversalBox</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Box - UniversalBox</dc:title>
+<dc:date>2026-04-13 10:52:48</dc:date>
+<dc:source>boxes UniversalBox --x=120 --y=180 --h=60 --thickness=5 --format=svg '--output=./dataset\5mm\svg_046.svg' --FingerJoint_finger=15.0</dc:source>
+<dc:description>Box with various options for different styles and lids
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes UniversalBox --x=120 --y=180 --h=60 --thickness=5 --format=svg '--output=./dataset\5mm\svg_046.svg' --FingerJoint_finger=15.0
+Command line short: boxes UniversalBox --x=120 --y=180 --h=60 --thickness=5 '--output=./dataset\5mm\svg_046.svg' --FingerJoint_finger=15.0
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 328.300 H 110.100 V 318.300 H 10.100 V 328.300 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="6px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 60.100 320.300 )">100.0mm, burn:0.10mm</text>
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 70.100 310.400 H 32.700 C 32.600 310.400 32.700 310.500 32.700 310.400 V 305.600 C 32.700 305.500 32.600 305.600 32.700 305.600 H 107.500 C 107.600 305.600 107.500 305.500 107.500 305.600 V 310.400 C 107.500 310.500 107.600 310.400 107.500 310.400 H 70.100 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 15.100 315.600 H 125.100 H 130.100 C 130.155 315.600 130.200 315.555 130.200 315.500 V 300.500 C 130.200 300.445 130.155 300.400 130.100 300.400 H 125.200 C 125.100 300.400 125.200 300.500 125.200 300.400 V 270.600 C 125.200 270.500 125.100 270.600 125.200 270.600 H 130.100 C 130.155 270.600 130.200 270.555 130.200 270.500 V 255.500 C 130.200 255.445 130.155 255.400 130.100 255.400 H 125.100 H 15.100 H 10.100 C 10.045 255.400 10.000 255.445 10.000 255.500 V 270.500 C 10.000 270.555 10.045 270.600 10.100 270.600 H 15.000 C 15.100 270.600 15.000 270.500 15.000 270.600 V 300.400 C 15.000 300.500 15.100 300.400 15.000 300.400 H 10.100 C 10.045 300.400 10.000 300.445 10.000 300.500 V 315.500 C 10.000 315.555 10.045 315.600 10.100 315.600 H 15.100 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 70.100 283.600 )">front</text>
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 70.100 247.700 H 32.700 C 32.600 247.700 32.700 247.800 32.700 247.700 V 242.900 C 32.700 242.800 32.600 242.900 32.700 242.900 H 107.500 C 107.600 242.900 107.500 242.800 107.500 242.900 V 247.700 C 107.500 247.800 107.600 247.700 107.500 247.700 H 70.100 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 15.100 252.900 H 125.100 H 130.100 C 130.155 252.900 130.200 252.855 130.200 252.800 V 237.800 C 130.200 237.745 130.155 237.700 130.100 237.700 H 125.200 C 125.100 237.700 125.200 237.800 125.200 237.700 V 207.900 C 125.200 207.800 125.100 207.900 125.200 207.900 H 130.100 C 130.155 207.900 130.200 207.855 130.200 207.800 V 192.800 C 130.200 192.745 130.155 192.700 130.100 192.700 H 125.100 H 15.100 H 10.100 C 10.045 192.700 10.000 192.745 10.000 192.800 V 207.800 C 10.000 207.855 10.045 207.900 10.100 207.900 H 15.000 C 15.100 207.900 15.000 207.800 15.000 207.900 V 237.700 C 15.000 237.800 15.100 237.700 15.000 237.700 H 10.100 C 10.045 237.700 10.000 237.745 10.000 237.800 V 252.800 C 10.000 252.855 10.045 252.900 10.100 252.900 H 15.100 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 70.100 220.900 )">back</text>
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 15.100 185.200 H 32.500 C 32.600 185.200 32.500 185.100 32.500 185.200 V 190.100 C 32.500 190.155 32.545 190.200 32.600 190.200 H 107.600 C 107.655 190.200 107.700 190.155 107.700 190.100 V 185.200 C 107.700 185.100 107.600 185.200 107.700 185.200 H 125.100 C 125.155 185.200 125.200 185.155 125.200 185.100 V 137.700 C 125.200 137.600 125.100 137.700 125.200 137.700 H 130.100 C 130.155 137.700 130.200 137.655 130.200 137.600 V 62.600 C 130.200 62.545 130.155 62.500 130.100 62.500 H 125.200 C 125.100 62.500 125.200 62.600 125.200 62.500 V 15.100 C 125.200 15.045 125.155 15.000 125.100 15.000 H 107.700 C 107.600 15.000 107.700 15.100 107.700 15.000 V 10.100 C 107.700 10.045 107.655 10.000 107.600 10.000 H 32.600 C 32.545 10.000 32.500 10.045 32.500 10.100 V 15.000 C 32.500 15.100 32.600 15.000 32.500 15.000 H 15.100 C 15.045 15.000 15.000 15.045 15.000 15.100 V 62.500 C 15.000 62.600 15.100 62.500 15.000 62.500 H 10.100 C 10.045 62.500 10.000 62.545 10.000 62.600 V 137.600 C 10.000 137.655 10.045 137.700 10.100 137.700 H 15.000 C 15.100 137.700 15.000 137.600 15.000 137.700 V 185.100 C 15.000 185.155 15.045 185.200 15.100 185.200 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 70.100 98.200 )">bottom</text>
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 222.800 310.400 H 185.400 C 185.300 310.400 185.400 310.500 185.400 310.400 V 305.600 C 185.400 305.500 185.300 305.600 185.400 305.600 H 260.200 C 260.300 305.600 260.200 305.500 260.200 305.600 V 310.400 C 260.200 310.500 260.300 310.400 260.200 310.400 H 222.800 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 137.800 315.600 H 307.800 C 307.855 315.600 307.900 315.555 307.900 315.500 V 300.600 C 307.900 300.500 307.800 300.600 307.900 300.600 H 312.800 C 312.855 300.600 312.900 300.555 312.900 300.500 V 270.500 C 312.900 270.445 312.855 270.400 312.800 270.400 H 307.900 C 307.800 270.400 307.900 270.500 307.900 270.400 V 255.500 C 307.900 255.445 307.855 255.400 307.800 255.400 H 137.800 C 137.745 255.400 137.700 255.445 137.700 255.500 V 270.400 C 137.700 270.500 137.800 270.400 137.700 270.400 H 132.800 C 132.745 270.400 132.700 270.445 132.700 270.500 V 300.500 C 132.700 300.555 132.745 300.600 132.800 300.600 H 137.700 C 137.800 300.600 137.700 300.500 137.700 300.600 V 315.500 C 137.700 315.555 137.745 315.600 137.800 315.600 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 222.800 283.600 )">left</text>
+</g>
+<g id="p-5" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 222.800 247.700 H 185.400 C 185.300 247.700 185.400 247.800 185.400 247.700 V 242.900 C 185.400 242.800 185.300 242.900 185.400 242.900 H 260.200 C 260.300 242.900 260.200 242.800 260.200 242.900 V 247.700 C 260.200 247.800 260.300 247.700 260.200 247.700 H 222.800 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 137.800 252.900 H 307.800 C 307.855 252.900 307.900 252.855 307.900 252.800 V 237.900 C 307.900 237.800 307.800 237.900 307.900 237.900 H 312.800 C 312.855 237.900 312.900 237.855 312.900 237.800 V 207.800 C 312.900 207.745 312.855 207.700 312.800 207.700 H 307.900 C 307.800 207.700 307.900 207.800 307.900 207.700 V 192.800 C 307.900 192.745 307.855 192.700 307.800 192.700 H 137.800 C 137.745 192.700 137.700 192.745 137.700 192.800 V 207.700 C 137.700 207.800 137.800 207.700 137.700 207.700 H 132.800 C 132.745 207.700 132.700 207.745 132.700 207.800 V 237.800 C 132.700 237.855 132.745 237.900 132.800 237.900 H 137.700 C 137.800 237.900 137.700 237.800 137.700 237.900 V 252.800 C 137.700 252.855 137.745 252.900 137.800 252.900 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 222.800 220.900 )">right</text>
+</g>
+</svg>
